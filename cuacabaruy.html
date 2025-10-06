@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antarmuka Info Cuaca WeatherAPI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 450px; /* Lebar diperluas sedikit */
+            width: 100%;
+            padding: 25px;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        h1 {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+        #lokasi-input {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        #get-button {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #get-button:hover {
+            background-color: #0056b3;
+        }
+        .info-cuaca p {
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+        .label {
+            font-weight: bold;
+            display: inline-block;
+            width: 110px; /* Lebar tetap untuk label */
+        }
+        .error {
+            color: red;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>INFO CUACA</h1>
+
+        <div class="input-group">
+            <label for="lokasi-input">Lokasi :</label>
+            <input type="text" id="lokasi-input" placeholder="Masukkan nama kota (contoh: Jakarta)">
+            <button id="get-button" onclick="getWeather()">GET</button>
+        </div>
+
+        <div class="info-cuaca">
+            <p><span class="label">Negara</span>: <span id="negara">-</span></p>
+            <p><span class="label">Provinsi</span>: <span id="provinsi">-</span></p>
+            <p><span class="label">Kecamatan</span>: <span id="kecamatan">-</span></p>
+            <p><span class="label">Suhu</span>: <span id="suhu">-</span></p>
+            <p><span class="label">Longitude</span>: <span id="longitude">-</span></p>
+            <p><span class="label">Latitude</span>: <span id="latitude">-</span></p>
+        </div>
+        
+        <p class="error" id="error-message"></p>
+    </div>
