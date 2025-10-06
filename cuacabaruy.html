@@ -131,4 +131,22 @@
                     }
                     throw new Error(errorMessage);
                 }
+                const data = await response.json();
+                
+                // --- PENGISIAN DATA BARU DAN LAMA ---
+                
+                // Data Lokasi
+                document.getElementById('negara').textContent = data.location.country || 'N/A';
+                // WeatherAPI menggunakan 'region' untuk Provinsi/State/Wilayah
+                document.getElementById('provinsi').textContent = data.location.region || 'N/A'; 
+                // WeatherAPI menggunakan 'name' untuk nama kota/kecamatan/lokalitas
+                document.getElementById('kecamatan').textContent = data.location.name || 'N/A';
+                
+                // Data Cuaca
+                document.getElementById('suhu').textContent = `${data.current.temp_c} °C (${data.current.condition.text})`;
+                
+                // Data Koordinat
+                document.getElementById('longitude').textContent = data.location.lon;
+                document.getElementById('latitude').textContent = data.location.lat;
+
 
