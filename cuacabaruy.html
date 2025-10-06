@@ -104,4 +104,31 @@
             document.getElementById('latitude').textContent = '-';
             document.getElementById('error-message').textContent = '';
         }
+// Fungsi utama untuk mengambil data cuaca
+        async function getWeather() {
+            const lokasi = document.getElementById('lokasi-input').value.trim();
+            resetDisplay();
+
+            if (!lokasi) {
+                document.getElementById('error-message').textContent = 'Mohon masukkan nama lokasi.';
+                return;
+            }
+
+            const url = `${BASE_URL}?key=${API_KEY}&q=${lokasi}&aqi=no`;
+
+            try {
+                // Lakukan panggilan API menggunakan Fetch
+                const response = await fetch(url);
+                
+                // Pastikan respons berhasil
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    let errorMessage = `Gagal mendapatkan data.`;
+                    if (errorData && errorData.error && errorData.error.message) {
+                        errorMessage += ` (${errorData.error.message})`;
+                    } else {
+                        errorMessage += ` (Status: ${response.status})`;
+                    }
+                    throw new Error(errorMessage);
+                }
 
