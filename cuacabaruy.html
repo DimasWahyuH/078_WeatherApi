@@ -89,3 +89,19 @@
         
         <p class="error" id="error-message"></p>
     </div>
+    <script>
+        // API Key Anda dari WeatherAPI.com
+        const API_KEY = "341ad5feb206449280e11334250610";
+        const BASE_URL = "https://api.weatherapi.com/v1/current.json";
+
+        // Fungsi untuk mereset semua nilai tampilan
+        function resetDisplay() {
+            document.getElementById('negara').textContent = '-';
+            document.getElementById('provinsi').textContent = '-';
+            document.getElementById('kecamatan').textContent = '-';
+            document.getElementById('suhu').textContent = '-';
+            document.getElementById('longitude').textContent = '-';
+            document.getElementById('latitude').textContent = '-';
+            document.getElementById('error-message').textContent = '';
+        }
+
